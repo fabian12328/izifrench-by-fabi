@@ -1,8 +1,10 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#1D4ED8" id="meta-theme-color" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -102,7 +104,8 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    html, body {
+    html,
+    body {
       margin: 0;
       padding: 0;
       height: 100%;
@@ -221,10 +224,21 @@
       transform: scale(0.92);
     }
 
-    [data-theme="dark"] .icon-moon { display: none; }
-    [data-theme="dark"] .icon-sun { display: block; }
-    .icon-sun { display: none; }
-    .icon-moon { display: block; }
+    [data-theme="dark"] .icon-moon {
+      display: none;
+    }
+
+    [data-theme="dark"] .icon-sun {
+      display: block;
+    }
+
+    .icon-sun {
+      display: none;
+    }
+
+    .icon-moon {
+      display: block;
+    }
 
     .tricolor-pill {
       display: flex;
@@ -244,9 +258,19 @@
       height: 7px;
       border-radius: 50%;
     }
-    .dot-blue { background: #2563EB; }
-    .dot-white { background: #FFFFFF; border: 1px solid #CBD5E1; }
-    .dot-red { background: #EF4444; }
+
+    .dot-blue {
+      background: #2563EB;
+    }
+
+    .dot-white {
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+    }
+
+    .dot-red {
+      background: #EF4444;
+    }
 
     /* Main Content Area */
     .main-content {
@@ -269,8 +293,15 @@
     }
 
     @keyframes fadeSlide {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     /* Cards */
@@ -422,7 +453,9 @@
     }
 
     @keyframes spin {
-      to { transform: rotate(360deg); }
+      to {
+        transform: rotate(360deg);
+      }
     }
 
     /* Exercise Display */
@@ -506,8 +539,15 @@
     }
 
     @keyframes pulse {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(29, 78, 216, 0.35); }
-      50% { box-shadow: 0 0 0 8px rgba(29, 78, 216, 0); }
+
+      0%,
+      100% {
+        box-shadow: 0 0 0 0 rgba(29, 78, 216, 0.35);
+      }
+
+      50% {
+        box-shadow: 0 0 0 8px rgba(29, 78, 216, 0);
+      }
     }
 
     /* Options Grid */
@@ -617,8 +657,13 @@
       gap: 6px;
     }
 
-    .feedback-box.correct .feedback-title { color: var(--correct-text); }
-    .feedback-box.wrong .feedback-title { color: var(--wrong-text); }
+    .feedback-box.correct .feedback-title {
+      color: var(--correct-text);
+    }
+
+    .feedback-box.wrong .feedback-title {
+      color: var(--wrong-text);
+    }
 
     .feedback-text {
       margin: 0;
@@ -984,17 +1029,20 @@
     }
   </style>
 </head>
+
 <body>
   <div class="app-shell">
     <header class="app-header">
       <div class="brand">
         <div class="brand-logo" aria-hidden="true">
           <svg width="24" height="24" viewBox="0 0 64 64" fill="none">
-            <path d="M32 6 L35.5 21 L39.5 34 L49 52 L41 52 C38.8 46.5 35.6 44 32 44 C28.4 44 25.2 46.5 23 52 L15 52 L24.5 34 L28.5 21 Z" fill="#FFFFFF"/>
-            <rect x="24" y="32" width="16" height="3" rx="1.5" fill="#93C5FD"/>
-            <rect x="14" y="55" width="12" height="3.5" rx="1.75" fill="#3B82F6"/>
-            <rect x="26" y="55" width="12" height="3.5" rx="1.75" fill="#FFFFFF"/>
-            <rect x="38" y="55" width="12" height="3.5" rx="1.75" fill="#EF4444"/>
+            <path
+              d="M32 6 L35.5 21 L39.5 34 L49 52 L41 52 C38.8 46.5 35.6 44 32 44 C28.4 44 25.2 46.5 23 52 L15 52 L24.5 34 L28.5 21 Z"
+              fill="#FFFFFF" />
+            <rect x="24" y="32" width="16" height="3" rx="1.5" fill="#93C5FD" />
+            <rect x="14" y="55" width="12" height="3.5" rx="1.75" fill="#3B82F6" />
+            <rect x="26" y="55" width="12" height="3.5" rx="1.75" fill="#FFFFFF" />
+            <rect x="38" y="55" width="12" height="3.5" rx="1.75" fill="#EF4444" />
           </svg>
         </div>
         <div>
@@ -1011,12 +1059,16 @@
           <span aria-hidden="true">✓</span>
           <span id="stat-today">0</span>
         </div>
-        <button type="button" id="lang-toggle" class="lang-toggle" aria-label="Cambiar idioma base" title="Idioma base: Español / English">ES</button>
-        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Alternar modo oscuro o claro" title="Modo oscuro / claro">
-          <svg class="icon-moon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <button type="button" id="lang-toggle" class="lang-toggle" aria-label="Cambiar idioma base"
+          title="Idioma base: Español / English">ES</button>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Alternar modo oscuro o claro"
+          title="Modo oscuro / claro">
+          <svg class="icon-moon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
           </svg>
-          <svg class="icon-sun" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg class="icon-sun" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="5"></circle>
             <line x1="12" y1="1" x2="12" y2="3"></line>
             <line x1="12" y1="21" x2="12" y2="23"></line>
@@ -1044,10 +1096,13 @@
 
           <p class="section-label" id="lbl-practice-topic" style="margin-top: 16px;">Tema práctico</p>
           <div class="chips-wrap" id="practice-topic-group" role="radiogroup" aria-label="Tema práctico">
-            <button type="button" class="chip-btn active" data-topic="Entrevistas de Trabajo TI">Entrevistas de Trabajo TI</button>
+            <button type="button" class="chip-btn active" data-topic="Entrevistas de Trabajo TI">Entrevistas de Trabajo
+              TI</button>
             <button type="button" class="chip-btn" data-topic="Vida Diaria y Trámites">Vida Diaria y Trámites</button>
-            <button type="button" class="chip-btn" data-topic="Passé Composé vs Imparfait">Passé Composé vs Imparfait</button>
-            <button type="button" class="chip-btn" data-topic="Preposiciones y Artículos">Preposiciones y Artículos</button>
+            <button type="button" class="chip-btn" data-topic="Passé Composé vs Imparfait">Passé Composé vs
+              Imparfait</button>
+            <button type="button" class="chip-btn" data-topic="Preposiciones y Artículos">Preposiciones y
+              Artículos</button>
             <button type="button" class="chip-btn" data-topic="Expresiones Nativas">Expresiones Nativas</button>
           </div>
 
@@ -1069,8 +1124,10 @@
           </div>
           <div class="sentence-row">
             <p id="exercise-sentence" class="french-sentence"></p>
-            <button type="button" id="btn-speak-exercise" class="audio-btn" aria-label="Escuchar oración en francés" title="Escuchar en francés">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <button type="button" id="btn-speak-exercise" class="audio-btn" aria-label="Escuchar oración en francés"
+              title="Escuchar en francés">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                stroke-linecap="round" stroke-linejoin="round">
                 <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
                 <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
                 <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
@@ -1106,13 +1163,9 @@
 
           <p class="section-label" style="margin-top: 16px;">Tu oración en francés</p>
           <div class="textarea-wrap">
-            <textarea
-              id="phrase-input"
-              class="phrase-input"
-              placeholder="Ej: Hier, je suis allé au marché pour acheter du pain..."
-              autocapitalize="sentences"
-              spellcheck="false"
-            ></textarea>
+            <textarea id="phrase-input" class="phrase-input"
+              placeholder="Ej: Hier, je suis allé au marché pour acheter du pain..." autocapitalize="sentences"
+              spellcheck="false"></textarea>
           </div>
 
           <div class="accents-bar" aria-label="Caracteres especiales en francés">
@@ -1154,8 +1207,10 @@
             </div>
             <div class="sentence-row">
               <p id="eval-corrected" class="corrected-text"></p>
-              <button type="button" id="btn-speak-corrected" class="audio-btn" aria-label="Escuchar frase corregida en francés" title="Escuchar frase corregida">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <button type="button" id="btn-speak-corrected" class="audio-btn"
+                aria-label="Escuchar frase corregida en francés" title="Escuchar frase corregida">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                  stroke-linecap="round" stroke-linejoin="round">
                   <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
                   <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
                   <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
@@ -1183,7 +1238,8 @@
         <div id="notebook-empty" class="card notebook-empty">
           <div class="notebook-empty-icon" aria-hidden="true">📒</div>
           <h3>Tu cuaderno está vacío</h3>
-          <p>Toca <strong>⭐ Guardar frase</strong> en cualquier ejercicio o corrección para repasar y escuchar tus frases difíciles aquí.</p>
+          <p>Toca <strong>⭐ Guardar frase</strong> en cualquier ejercicio o corrección para repasar y escuchar tus
+            frases difíciles aquí.</p>
         </div>
 
         <div id="notebook-list" class="notebook-list"></div>
@@ -1192,7 +1248,8 @@
 
     <nav class="bottom-nav" aria-label="Navegación principal">
       <button type="button" class="nav-tab active" data-tab="tab-practice">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round">
           <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
           <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
           <path d="M8 7h8"></path>
@@ -1201,15 +1258,19 @@
         <span>Practicar Gramática</span>
       </button>
       <button type="button" class="nav-tab" data-tab="tab-evaluate">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round">
           <path d="M12 20h9"></path>
           <path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
         </svg>
         <span>Corregir mi Frase</span>
       </button>
       <button type="button" class="nav-tab" data-tab="tab-notebook">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round">
+          <polygon
+            points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
+          </polygon>
         </svg>
         <span>Mi Cuaderno</span>
       </button>
@@ -1217,8 +1278,8 @@
   </div>
 
   <script>
-    const API_HOST = window.location.hostname || "localhost";
-    const API_BASE_URL = `http://${API_HOST}:8000`;
+
+    const API_BASE_URL = "https://onrender.com";
 
     // App State
     const state = {
@@ -1692,7 +1753,7 @@
           const parsed = JSON.parse(raw);
           data = { ...data, ...parsed };
         }
-      } catch (_) {}
+      } catch (_) { }
 
       if (data.todayDate !== today) {
         data.todayDate = today;
@@ -1977,4 +2038,5 @@
     });
   </script>
 </body>
+
 </html>
