@@ -26,6 +26,7 @@ class SolicitudEjercicio(BaseModel):
     nivel: str = Field(default="A1", description="Nivel: A1, A2 o B1")
     tema: str = Field(default="Entrevistas de Trabajo TI", description="Tema gramatical o práctico a practicar")
     idioma_base: str = Field(default="es", description="Idioma base para traducciones y explicaciones: 'es' o 'en'")
+    historial_reciente: list[str] = Field(default_factory=list, description="Oraciones recientes para evitar repeticiones")
 
 # 2. Molde exacto que Gemini debe devolver
 class EjercicioGramatica(BaseModel):
@@ -85,7 +86,8 @@ Topic focus (in Spanish for reference): {guia_tema}
 Target language for translation and explanation: ENGLISH.
 Strict rules:
 - The French sentence must be strictly about '{tema_limpio}'.
-- Vary pronouns, subjects, scenarios, and structures so exercises don't repeat.
+- Vary subjects (je, tu, il/elle, nous, vous, ils/elles, proper names), verbs, and everyday situations so exercises feel fresh.
+- FORBIDDEN to repeat or use similar structures to these recent sentences: {solicitud.historial_reciente}
 - The French sentence must be 100% natural and have exactly one blank marked '___'.
 - All 4 options must be plausible, with only one grammatically and contextually correct.
 - IMPORTANT: Even though the JSON field is named 'traduccion_espanol', its value MUST be written in ENGLISH (not Spanish). 'explicacion_regla' MUST also be in ENGLISH."""
@@ -101,7 +103,8 @@ Enfoque del tema: {guia_tema}
 Idioma base para la traducción y la explicación: español.
 Reglas estrictas:
 - La oración en francés debe tratar EXCLUSIVAMENTE sobre el tema '{tema_limpio}'.
-- Varía los pronombres, personajes, escenarios y estructuras para no repetir frases típicas.
+- Varía los sujetos (je, tu, il/elle, nous, vous, ils/elles, nombres propios), verbos y situaciones cotidianas.
+- PROHIBIDO repetir o usar estructuras similares a estas oraciones recientes: {solicitud.historial_reciente}
 - La oración debe ser 100% natural, usada en países francófonos, y tener un único espacio en blanco marcado exactamente con '___'.
 - Las 4 opciones deben ser plausibles pero solo una debe ser correcta gramatical y contextualmente.
 - Tanto 'traduccion_espanol' como 'explicacion_regla' deben estar redactadas en español."""
@@ -112,7 +115,7 @@ Reglas estrictas:
             contents=prompt,
             config=types.GenerateContentConfig(
                 system_instruction=system_instruction,
-                temperature=0.85,
+                temperature=0.95,
                 response_mime_type="application/json",
                 response_schema=EjercicioGramatica,
             ),

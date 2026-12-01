@@ -1286,6 +1286,7 @@
       practiceLevel: "A1",
       practiceTopic: "Entrevistas de Trabajo TI",
       baseLang: localStorage.getItem("izifrench-lang") === "en" ? "en" : "es",
+      recentHistory: [],
       currentExercise: null,
       answered: false,
       selectedOption: null,
@@ -1558,7 +1559,8 @@
           body: JSON.stringify({
             nivel: state.practiceLevel,
             tema: state.practiceTopic,
-            idioma_base: state.baseLang
+            idioma_base: state.baseLang,
+            historial_reciente: state.recentHistory
           })
         });
 
@@ -1568,6 +1570,12 @@
         }
 
         const data = await response.json();
+        if (data.oracion_incompleta) {
+          state.recentHistory.push(data.oracion_incompleta);
+          if (state.recentHistory.length > 10) {
+            state.recentHistory = state.recentHistory.slice(-10);
+          }
+        }
         state.currentExercise = data;
         state.answered = false;
         state.selectedOption = null;
