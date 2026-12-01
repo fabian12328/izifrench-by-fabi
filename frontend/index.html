@@ -1442,10 +1442,16 @@
       });
     });
 
-    practiceTopicBtns.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        state.practiceTopic = btn.dataset.topic;
-        practiceTopicBtns.forEach((b) => b.classList.toggle("active", b === btn));
+    const practiceTopicGroup = document.getElementById("practice-topic-group");
+
+    practiceTopicGroup.addEventListener("click", (event) => {
+      const btn = event.target.closest(".chip-btn");
+      if (!btn || !btn.dataset.topic) return;
+      state.practiceTopic = btn.dataset.topic.trim();
+      practiceTopicBtns.forEach((b) => {
+        const isSelected = b === btn;
+        b.classList.toggle("active", isSelected);
+        b.setAttribute("aria-checked", String(isSelected));
       });
     });
 
@@ -1998,9 +2004,14 @@
       notebookEmptyEl.querySelector("p").textContent = t.notebookEmptyBody;
 
       if (state.currentExercise) {
+        exerciseTranslationEl.textContent = `${t.translationPrefix}${state.currentExercise.traduccion_espanol}`;
         updateSaveButtonState(btnSaveExercise, getExerciseFullSentence(state.currentExercise));
       }
-      if (state.lastCorrectedSentence) {
+      if (state.lastCorrectedSentence && state.lastEvaluation) {
+        evalTranslation.textContent = `${t.translationPrefix}${state.lastEvaluation.traduccion || ""}`;
+        const ok = Boolean(state.lastEvaluation.es_correcta);
+        evalStatusTitle.textContent = ok ? t.evalOkTitle : t.evalFixTitle;
+        evalStatusSub.textContent = ok ? t.evalOkSub : t.evalFixSub;
         updateSaveButtonState(btnSaveEval, state.lastCorrectedSentence);
       }
       renderNotebook();
@@ -2008,6 +2019,9 @@
 
     langToggleBtn.addEventListener("click", () => {
       applyLanguage(state.baseLang === "es" ? "en" : "es");
+      if (state.currentExercise && !state.answered) {
+        fetchExercise();
+      }
     });
 
     applyLanguage(state.baseLang);
