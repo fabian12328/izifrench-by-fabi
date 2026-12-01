@@ -1,0 +1,20 @@
+{
+  "name": "IziFrench by Fabi",
+  "short_name": "IziFrench",
+  "description": "Practica gramática francesa y corrige tus frases con inteligencia artificial.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0B1120",
+  "theme_color": "#1D4ED8",
+  "lang": "es",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
