@@ -355,6 +355,114 @@
       transform: scale(0.97);
     }
 
+    /* Hard Mode Toggle Switch */
+    .toggle-row {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .toggle-label {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 46px;
+      height: 26px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      inset: 0;
+      background: #CBD5E1;
+      border-radius: 999px;
+      transition: background-color 0.2s ease;
+    }
+
+    [data-theme="dark"] .slider {
+      background: #334155;
+    }
+
+    .slider::before {
+      content: "";
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      left: 3px;
+      top: 3px;
+      background: #FFFFFF;
+      border-radius: 50%;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+      transition: transform 0.2s ease;
+    }
+
+    .switch input:checked+.slider {
+      background: var(--primary);
+    }
+
+    .switch input:checked+.slider::before {
+      transform: translateX(20px);
+    }
+
+    /* Hard Mode Answer Input */
+    .hard-mode-wrap {
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .hard-input {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      background: var(--input-bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 600;
+      outline: none;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .hard-input:focus {
+      border-color: var(--primary);
+      background: var(--surface);
+    }
+
+    .hard-input.correct {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: var(--correct-text);
+    }
+
+    .hard-input.wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+      color: var(--wrong-text);
+    }
+
     /* Topic Chips */
     .chips-wrap {
       display: flex;
@@ -512,6 +620,13 @@
     }
 
     /* Audio Speaker Button */
+    .audio-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
     .audio-btn {
       flex-shrink: 0;
       width: 44px;
@@ -525,6 +640,19 @@
       cursor: pointer;
       transition: transform 0.12s ease, background 0.15s ease;
       touch-action: manipulation;
+    }
+
+    .audio-btn-slow {
+      width: auto;
+      padding: 0 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--surface-muted);
+      border-color: var(--border);
+      color: var(--text-secondary);
     }
 
     .audio-btn:active {
@@ -1094,6 +1222,14 @@
             <button type="button" class="seg-btn" data-level="B1">B1</button>
           </div>
 
+          <label class="toggle-row" for="hard-mode-toggle">
+            <span class="toggle-label" id="lbl-hard-mode">Modo Difícil (Escribir respuesta)</span>
+            <span class="switch">
+              <input type="checkbox" id="hard-mode-toggle" />
+              <span class="slider"></span>
+            </span>
+          </label>
+
           <p class="section-label" id="lbl-practice-topic" style="margin-top: 16px;">Tema práctico</p>
           <div class="chips-wrap" id="practice-topic-group" role="radiogroup" aria-label="Tema práctico">
             <button type="button" class="chip-btn active" data-topic="Entrevistas de Trabajo TI">Entrevistas de Trabajo
@@ -1104,6 +1240,7 @@
             <button type="button" class="chip-btn" data-topic="Preposiciones y Artículos">Preposiciones y
               Artículos</button>
             <button type="button" class="chip-btn" data-topic="Expresiones Nativas">Expresiones Nativas</button>
+            <button type="button" class="chip-btn" data-topic="Conjugación de Verbos">Conjugación de Verbos</button>
           </div>
 
           <div style="margin-top: 16px;">
@@ -1124,19 +1261,41 @@
           </div>
           <div class="sentence-row">
             <p id="exercise-sentence" class="french-sentence"></p>
-            <button type="button" id="btn-speak-exercise" class="audio-btn" aria-label="Escuchar oración en francés"
-              title="Escuchar en francés">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-                <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
-              </svg>
-            </button>
+            <div class="audio-controls">
+              <button type="button" id="btn-speak-exercise" class="audio-btn" aria-label="Escuchar oración en francés"
+                title="Escuchar en francés">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                  <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                </svg>
+              </button>
+              <button type="button" id="btn-speak-exercise-slow" class="audio-btn audio-btn-slow"
+                aria-label="Escuchar oración lento en francés" title="Escuchar lento (0.7x)">
+                <span>🐢 Lento</span>
+              </button>
+            </div>
           </div>
           <p id="exercise-translation" class="spanish-hint"></p>
 
           <div id="options-grid" class="options-grid"></div>
+
+          <div id="hard-mode-wrap" class="hard-mode-wrap hidden">
+            <input type="text" id="hard-answer-input" class="hard-input"
+              placeholder="Escribe tu respuesta en francés..." autocomplete="off" autocorrect="off"
+              autocapitalize="none" spellcheck="false" />
+            <div class="accents-bar" id="hard-accents-bar" style="margin-top: 0;" aria-label="Tildes francesas">
+              <button type="button" class="accent-key hard-accent-key" data-char="é">é</button>
+              <button type="button" class="accent-key hard-accent-key" data-char="è">è</button>
+              <button type="button" class="accent-key hard-accent-key" data-char="ê">ê</button>
+              <button type="button" class="accent-key hard-accent-key" data-char="à">à</button>
+              <button type="button" class="accent-key hard-accent-key" data-char="ç">ç</button>
+            </div>
+            <button type="button" id="btn-check-hard" class="btn-primary">
+              <span>Comprobar</span>
+            </button>
+          </div>
 
           <div id="exercise-feedback" class="feedback-box hidden">
             <p id="feedback-title" class="feedback-title"></p>
@@ -1207,15 +1366,21 @@
             </div>
             <div class="sentence-row">
               <p id="eval-corrected" class="corrected-text"></p>
-              <button type="button" id="btn-speak-corrected" class="audio-btn"
-                aria-label="Escuchar frase corregida en francés" title="Escuchar frase corregida">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                  stroke-linecap="round" stroke-linejoin="round">
-                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-                  <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
-                </svg>
-              </button>
+              <div class="audio-controls">
+                <button type="button" id="btn-speak-corrected" class="audio-btn"
+                  aria-label="Escuchar frase corregida en francés" title="Escuchar frase corregida">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                  </svg>
+                </button>
+                <button type="button" id="btn-speak-corrected-slow" class="audio-btn audio-btn-slow"
+                  aria-label="Escuchar frase corregida lento en francés" title="Escuchar lento (0.7x)">
+                  <span>🐢 Lento</span>
+                </button>
+              </div>
             </div>
             <p id="eval-translation" class="spanish-hint"></p>
           </div>
@@ -1286,6 +1451,7 @@
       practiceLevel: "A1",
       practiceTopic: "Entrevistas de Trabajo TI",
       baseLang: localStorage.getItem("izifrench-lang") === "en" ? "en" : "es",
+      hardMode: localStorage.getItem("izifrench-hardmode") === "true",
       recentHistory: [],
       currentExercise: null,
       answered: false,
@@ -1300,8 +1466,12 @@
         langLabel: "ES",
         practiceLevel: "Nivel",
         practiceTopic: "Tema práctico",
+        hardModeLabel: "Modo Difícil (Escribir respuesta)",
+        hardInputPlaceholder: "Escribe tu respuesta en francés...",
+        checkBtn: "Comprobar",
         newExercise: "Nuevo ejercicio",
         generating: "Generando ejercicio...",
+        wakingServer: "Despertando servidor en la nube (puede tardar 40s la primera vez)...",
         completeSentence: "Completa la oración",
         translationPrefix: "Traducción: ",
         nextExercise: "Siguiente ejercicio →",
@@ -1334,15 +1504,20 @@
           "Vida Diaria y Trámites": "Vida Diaria y Trámites",
           "Passé Composé vs Imparfait": "Passé Composé vs Imparfait",
           "Preposiciones y Artículos": "Preposiciones y Artículos",
-          "Expresiones Nativas": "Expresiones Nativas"
+          "Expresiones Nativas": "Expresiones Nativas",
+          "Conjugación de Verbos": "Conjugación de Verbos"
         }
       },
       en: {
         langLabel: "EN",
         practiceLevel: "Level",
         practiceTopic: "Practical topic",
+        hardModeLabel: "Hard Mode (Type answer)",
+        hardInputPlaceholder: "Type your answer in French...",
+        checkBtn: "Check",
         newExercise: "New exercise",
         generating: "Generating exercise...",
+        wakingServer: "Waking up cloud server (may take ~40s the first time)...",
         completeSentence: "Complete the sentence",
         translationPrefix: "Translation: ",
         nextExercise: "Next exercise →",
@@ -1375,7 +1550,8 @@
           "Vida Diaria y Trámites": "Daily Life & Paperwork",
           "Passé Composé vs Imparfait": "Passé Composé vs Imparfait",
           "Preposiciones y Artículos": "Prepositions & Articles",
-          "Expresiones Nativas": "Native Expressions"
+          "Expresiones Nativas": "Native Expressions",
+          "Conjugación de Verbos": "Verb Conjugation"
         }
       }
     };
@@ -1398,7 +1574,13 @@
     const exerciseSentenceEl = document.getElementById("exercise-sentence");
     const exerciseTranslationEl = document.getElementById("exercise-translation");
     const btnSpeakExercise = document.getElementById("btn-speak-exercise");
+    const btnSpeakExerciseSlow = document.getElementById("btn-speak-exercise-slow");
     const optionsGrid = document.getElementById("options-grid");
+    const hardModeToggle = document.getElementById("hard-mode-toggle");
+    const hardModeWrap = document.getElementById("hard-mode-wrap");
+    const hardAnswerInput = document.getElementById("hard-answer-input");
+    const hardAccentKeys = document.querySelectorAll(".hard-accent-key");
+    const btnCheckHard = document.getElementById("btn-check-hard");
     const exerciseFeedback = document.getElementById("exercise-feedback");
     const feedbackTitle = document.getElementById("feedback-title");
     const feedbackRule = document.getElementById("feedback-rule");
@@ -1418,6 +1600,7 @@
     const evalTranslation = document.getElementById("eval-translation");
     const evalExplanation = document.getElementById("eval-explanation");
     const btnSpeakCorrected = document.getElementById("btn-speak-corrected");
+    const btnSpeakCorrectedSlow = document.getElementById("btn-speak-corrected-slow");
 
     const notebookCountEl = document.getElementById("notebook-count");
     const notebookEmptyEl = document.getElementById("notebook-empty");
@@ -1477,7 +1660,7 @@
     });
 
     // Speech Synthesis (fr-FR)
-    function speakFrench(text, buttonEl) {
+    function speakFrench(text, buttonEl, rate = 0.92) {
       if (!("speechSynthesis" in window)) {
         alert("Tu navegador no soporta síntesis de voz.");
         return;
@@ -1486,7 +1669,7 @@
       window.speechSynthesis.cancel();
       const utterance = new SpeechSynthesisUtterance(text);
       utterance.lang = "fr-FR";
-      utterance.rate = 0.92;
+      utterance.rate = rate;
 
       const voices = window.speechSynthesis.getVoices();
       const frenchVoice = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith("fr"));
@@ -1525,6 +1708,22 @@
       }
     }
 
+    async function fetchWithWakeupNotice(url, options, button, defaultText, loadingText) {
+      setLoading(button, true, defaultText, loadingText);
+      const wakeupTimer = setTimeout(() => {
+        if (button.disabled) {
+          const t = I18N[state.baseLang];
+          setLoading(button, true, defaultText, t.wakingServer);
+        }
+      }, 4000);
+
+      try {
+        return await fetch(url, options);
+      } finally {
+        clearTimeout(wakeupTimer);
+      }
+    }
+
     // Render Incomplete Sentence Safely
     function renderSentence(rawSentence, filledWord = null, isCorrect = null) {
       exerciseSentenceEl.replaceChildren();
@@ -1550,19 +1749,24 @@
     async function fetchExercise() {
       const t = I18N[state.baseLang];
       practiceError.classList.add("hidden");
-      setLoading(btnGenerate, true, t.newExercise, t.generating);
 
       try {
-        const response = await fetch(`${API_BASE_URL}/generar-ejercicio`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            nivel: state.practiceLevel,
-            tema: state.practiceTopic,
-            idioma_base: state.baseLang,
-            historial_reciente: state.recentHistory
-          })
-        });
+        const response = await fetchWithWakeupNotice(
+          `${API_BASE_URL}/generar-ejercicio`,
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              nivel: state.practiceLevel,
+              tema: state.practiceTopic,
+              idioma_base: state.baseLang,
+              historial_reciente: state.recentHistory
+            })
+          },
+          btnGenerate,
+          t.newExercise,
+          t.generating
+        );
 
         if (!response.ok) {
           const errData = await response.json().catch(() => ({}));
@@ -1599,6 +1803,14 @@
       exerciseFeedback.classList.remove("correct", "wrong");
       nextExerciseWrap.classList.add("hidden");
 
+      hardAnswerInput.value = "";
+      hardAnswerInput.disabled = false;
+      hardAnswerInput.classList.remove("correct", "wrong");
+      btnCheckHard.disabled = false;
+
+      optionsGrid.classList.toggle("hidden", state.hardMode);
+      hardModeWrap.classList.toggle("hidden", !state.hardMode);
+
       optionsGrid.replaceChildren();
       const letters = ["A", "B", "C", "D"];
 
@@ -1630,10 +1842,17 @@
       state.selectedOption = selectedOption;
 
       const correct = state.currentExercise.respuesta_correcta;
-      const isCorrect = selectedOption.trim().toLowerCase() === correct.trim().toLowerCase();
+      const normalize = (str) => str.trim().toLowerCase().replace(/[’‘]/g, "'");
+      const isCorrect = normalize(selectedOption) === normalize(correct);
 
       recordStudyActivity(isCorrect);
       renderSentence(state.currentExercise.oracion_incompleta, correct, isCorrect);
+
+      hardAnswerInput.disabled = true;
+      btnCheckHard.disabled = true;
+      if (state.hardMode) {
+        hardAnswerInput.classList.add(isCorrect ? "correct" : "wrong");
+      }
 
       const allButtons = optionsGrid.querySelectorAll(".option-btn");
       allButtons.forEach((btn) => {
@@ -1660,13 +1879,66 @@
     btnGenerate.addEventListener("click", fetchExercise);
     btnNextExercise.addEventListener("click", fetchExercise);
 
-    btnSpeakExercise.addEventListener("click", () => {
-      if (!state.currentExercise) return;
+    hardModeToggle.checked = state.hardMode;
+    hardModeToggle.addEventListener("change", () => {
+      state.hardMode = hardModeToggle.checked;
+      localStorage.setItem("izifrench-hardmode", String(state.hardMode));
+      if (state.currentExercise && !state.answered) {
+        optionsGrid.classList.toggle("hidden", state.hardMode);
+        hardModeWrap.classList.toggle("hidden", !state.hardMode);
+        if (state.hardMode) {
+          hardAnswerInput.focus();
+        }
+      }
+    });
+
+    hardAccentKeys.forEach((key) => {
+      key.addEventListener("click", () => {
+        if (hardAnswerInput.disabled) return;
+        const char = key.dataset.char;
+        const start = hardAnswerInput.selectionStart ?? hardAnswerInput.value.length;
+        const end = hardAnswerInput.selectionEnd ?? hardAnswerInput.value.length;
+        const text = hardAnswerInput.value;
+        hardAnswerInput.value = text.slice(0, start) + char + text.slice(end);
+        hardAnswerInput.focus();
+        hardAnswerInput.setSelectionRange(start + char.length, start + char.length);
+      });
+    });
+
+    function submitHardAnswer() {
+      if (state.answered || !state.currentExercise) return;
+      const val = hardAnswerInput.value.trim();
+      if (!val) {
+        hardAnswerInput.focus();
+        return;
+      }
+      handleAnswer(val, null);
+    }
+
+    btnCheckHard.addEventListener("click", submitHardAnswer);
+    hardAnswerInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        submitHardAnswer();
+      }
+    });
+
+    function getExerciseTextToSpeak() {
+      if (!state.currentExercise) return "";
       const raw = state.currentExercise.oracion_incompleta;
-      const textToSpeak = state.answered
+      return state.answered
         ? raw.replace("___", state.currentExercise.respuesta_correcta)
         : raw.replace("___", " ... ");
-      speakFrench(textToSpeak, btnSpeakExercise);
+    }
+
+    btnSpeakExercise.addEventListener("click", () => {
+      const textToSpeak = getExerciseTextToSpeak();
+      if (textToSpeak) speakFrench(textToSpeak, btnSpeakExercise, 0.92);
+    });
+
+    btnSpeakExerciseSlow.addEventListener("click", () => {
+      const textToSpeak = getExerciseTextToSpeak();
+      if (textToSpeak) speakFrench(textToSpeak, btnSpeakExerciseSlow, 0.7);
     });
 
     // TAB 2: Evaluate Sentence
@@ -1682,18 +1954,22 @@
         return;
       }
 
-      setLoading(btnEvaluate, true, t.evaluateBtn, t.analyzing);
-
       try {
-        const response = await fetch(`${API_BASE_URL}/evaluar-oracion`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            frase_frances: frase,
-            nivel: state.evalLevel,
-            idioma_base: state.baseLang
-          })
-        });
+        const response = await fetchWithWakeupNotice(
+          `${API_BASE_URL}/evaluar-oracion`,
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              frase_frances: frase,
+              nivel: state.evalLevel,
+              idioma_base: state.baseLang
+            })
+          },
+          btnEvaluate,
+          t.evaluateBtn,
+          t.analyzing
+        );
 
         if (!response.ok) {
           const errData = await response.json().catch(() => ({}));
@@ -1735,7 +2011,12 @@
 
     btnSpeakCorrected.addEventListener("click", () => {
       if (!state.lastCorrectedSentence) return;
-      speakFrench(state.lastCorrectedSentence, btnSpeakCorrected);
+      speakFrench(state.lastCorrectedSentence, btnSpeakCorrected, 0.92);
+    });
+
+    btnSpeakCorrectedSlow.addEventListener("click", () => {
+      if (!state.lastCorrectedSentence) return;
+      speakFrench(state.lastCorrectedSentence, btnSpeakCorrectedSlow, 0.7);
     });
 
     // ==========================================
@@ -1920,14 +2201,25 @@
         sentence.className = "corrected-text";
         sentence.textContent = item.frances;
 
+        const audioControls = document.createElement("div");
+        audioControls.className = "audio-controls";
+
         const speakBtn = document.createElement("button");
         speakBtn.type = "button";
         speakBtn.className = "audio-btn";
         speakBtn.setAttribute("aria-label", "Escuchar frase guardada");
         speakBtn.innerHTML = `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>`;
-        speakBtn.addEventListener("click", () => speakFrench(item.frances, speakBtn));
+        speakBtn.addEventListener("click", () => speakFrench(item.frances, speakBtn, 0.92));
 
-        row.append(sentence, speakBtn);
+        const slowSpeakBtn = document.createElement("button");
+        slowSpeakBtn.type = "button";
+        slowSpeakBtn.className = "audio-btn audio-btn-slow";
+        slowSpeakBtn.setAttribute("aria-label", "Escuchar frase guardada lento");
+        slowSpeakBtn.textContent = "🐢 Lento";
+        slowSpeakBtn.addEventListener("click", () => speakFrench(item.frances, slowSpeakBtn, 0.7));
+
+        audioControls.append(speakBtn, slowSpeakBtn);
+        row.append(sentence, audioControls);
         card.append(meta, row);
 
         if (item.traduccion) {
@@ -1979,6 +2271,9 @@
 
       document.getElementById("lbl-practice-level").textContent = t.practiceLevel;
       document.getElementById("lbl-practice-topic").textContent = t.practiceTopic;
+      document.getElementById("lbl-hard-mode").textContent = t.hardModeLabel;
+      hardAnswerInput.placeholder = t.hardInputPlaceholder;
+      btnCheckHard.querySelector("span").textContent = t.checkBtn;
       practiceTopicBtns.forEach((btn) => {
         const key = btn.dataset.topic;
         if (t.topics[key]) btn.textContent = t.topics[key];

@@ -61,6 +61,13 @@ TOPIC_GUIDANCE = {
         "en conversaciones informales con amigos, colegas o vecinos (ej. avoir la pêche, du coup, ça marche, laisser tomber, etc.). "
         "NO uses vocabulario de tecnología ni entrevistas de trabajo."
     ),
+    "Conjugación de Verbos": (
+        "Ejercicios cortos centrados en verbos irregulares frecuentes en francés (être, avoir, aller, faire, pouvoir, "
+        "vouloir, devoir, prendre, venir, voir, savoir, dire, mettre, etc.). "
+        "OBLIGATORIO: muestra el verbo en infinitivo y el tiempo verbal entre paréntesis inmediatamente después de '___' "
+        "(ejemplo: 'Hier, nous ___ (aller - passé composé) au cinéma.' o 'Demain, tu ___ (faire - futur simple) le rapport.'). "
+        "El campo 'respuesta_correcta' y las 4 opciones deben contener únicamente el verbo conjugado (sin el paréntesis)."
+    ),
 }
 
 # 3. Creación del endpoint POST /generar-ejercicio
