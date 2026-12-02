@@ -1459,7 +1459,10 @@
           </svg>
         </div>
         <div>
-          <div class="brand-title">IziFrench</div>
+          <div class="brand-title">IziFrench <span
+              style="color: #ef4444; font-style: italic; font-size: 0.65em; font-weight: 700; margin-left: 3px; vertical-align: super;">Beta</span>
+          </div>
+
           <div class="brand-sub">by Fabi</div>
         </div>
       </div>
@@ -1575,16 +1578,9 @@
           <p id="exercise-translation" class="spanish-hint"></p>
 
           <div id="dictation-box" class="dictation-box hidden">
-            <input
-              type="text"
-              id="dictation-input"
-              class="hard-input"
-              placeholder="Escribe lo que escuchaste en francés..."
-              autocomplete="off"
-              autocorrect="off"
-              autocapitalize="none"
-              spellcheck="false"
-            />
+            <input type="text" id="dictation-input" class="hard-input"
+              placeholder="Escribe lo que escuchaste en francés..." autocomplete="off" autocorrect="off"
+              autocapitalize="none" spellcheck="false" />
             <div class="dictation-actions">
               <button type="button" id="btn-check-dictation" class="btn-secondary">
                 <span>Verificar y revelar</span>
@@ -1815,7 +1811,8 @@
     </nav>
   </div>
 
-  <div id="rules-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="rules-modal-title">
+  <div id="rules-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true"
+    aria-labelledby="rules-modal-title">
     <div class="modal-dialog">
       <div class="modal-header">
         <h2 id="rules-modal-title" class="modal-title">📖 Reglas Esenciales de Francés</h2>
@@ -1826,15 +1823,36 @@
           <h3>1. Pronombres Personales</h3>
           <table class="grammar-table">
             <thead>
-              <tr><th>Francés</th><th>Español</th></tr>
+              <tr>
+                <th>Francés</th>
+                <th>Español</th>
+              </tr>
             </thead>
             <tbody>
-              <tr><td><strong>je / j'</strong></td><td>yo (j' ante vocal o h muda)</td></tr>
-              <tr><td><strong>tu</strong></td><td>tú</td></tr>
-              <tr><td><strong>il / elle / on</strong></td><td>él / ella / nosotros (informal) o se</td></tr>
-              <tr><td><strong>nous</strong></td><td>nosotros/as</td></tr>
-              <tr><td><strong>vous</strong></td><td>ustedes / usted (formal)</td></tr>
-              <tr><td><strong>ils / elles</strong></td><td>ellos / ellas</td></tr>
+              <tr>
+                <td><strong>je / j'</strong></td>
+                <td>yo (j' ante vocal o h muda)</td>
+              </tr>
+              <tr>
+                <td><strong>tu</strong></td>
+                <td>tú</td>
+              </tr>
+              <tr>
+                <td><strong>il / elle / on</strong></td>
+                <td>él / ella / nosotros (informal) o se</td>
+              </tr>
+              <tr>
+                <td><strong>nous</strong></td>
+                <td>nosotros/as</td>
+              </tr>
+              <tr>
+                <td><strong>vous</strong></td>
+                <td>ustedes / usted (formal)</td>
+              </tr>
+              <tr>
+                <td><strong>ils / elles</strong></td>
+                <td>ellos / ellas</td>
+              </tr>
             </tbody>
           </table>
         </div>
@@ -1843,15 +1861,43 @@
           <h3>2. Verbos Être y Avoir (Presente)</h3>
           <table class="grammar-table">
             <thead>
-              <tr><th>Pronombre</th><th>Être (ser/estar)</th><th>Avoir (tener/haber)</th></tr>
+              <tr>
+                <th>Pronombre</th>
+                <th>Être (ser/estar)</th>
+                <th>Avoir (tener/haber)</th>
+              </tr>
             </thead>
             <tbody>
-              <tr><td>je / j'</td><td><strong>suis</strong></td><td><strong>ai</strong></td></tr>
-              <tr><td>tu</td><td><strong>es</strong></td><td><strong>as</strong></td></tr>
-              <tr><td>il / elle / on</td><td><strong>est</strong></td><td><strong>a</strong></td></tr>
-              <tr><td>nous</td><td><strong>sommes</strong></td><td><strong>avons</strong></td></tr>
-              <tr><td>vous</td><td><strong>êtes</strong></td><td><strong>avez</strong></td></tr>
-              <tr><td>ils / elles</td><td><strong>sont</strong></td><td><strong>ont</strong></td></tr>
+              <tr>
+                <td>je / j'</td>
+                <td><strong>suis</strong></td>
+                <td><strong>ai</strong></td>
+              </tr>
+              <tr>
+                <td>tu</td>
+                <td><strong>es</strong></td>
+                <td><strong>as</strong></td>
+              </tr>
+              <tr>
+                <td>il / elle / on</td>
+                <td><strong>est</strong></td>
+                <td><strong>a</strong></td>
+              </tr>
+              <tr>
+                <td>nous</td>
+                <td><strong>sommes</strong></td>
+                <td><strong>avons</strong></td>
+              </tr>
+              <tr>
+                <td>vous</td>
+                <td><strong>êtes</strong></td>
+                <td><strong>avez</strong></td>
+              </tr>
+              <tr>
+                <td>ils / elles</td>
+                <td><strong>sont</strong></td>
+                <td><strong>ont</strong></td>
+              </tr>
             </tbody>
           </table>
         </div>
@@ -1860,48 +1906,123 @@
           <h3>3. Être en Passé Composé (DR &amp; MRS VANDERTRAMP)</h3>
           <table class="grammar-table">
             <thead>
-              <tr><th>Verbo</th><th>Participio</th><th>Significado</th></tr>
+              <tr>
+                <th>Verbo</th>
+                <th>Participio</th>
+                <th>Significado</th>
+              </tr>
             </thead>
             <tbody>
-              <tr><td><strong>D</strong>evenir / <strong>R</strong>evenir</td><td>devenu / revenu</td><td>llegar a ser / volver</td></tr>
-              <tr><td><strong>M</strong>onter / <strong>R</strong>ester / <strong>S</strong>ortir</td><td>monté / resté / sorti</td><td>subir / quedarse / salir</td></tr>
-              <tr><td><strong>V</strong>enir / <strong>A</strong>ller / <strong>N</strong>aître</td><td>venu / allé / né</td><td>venir / ir / nacer</td></tr>
-              <tr><td><strong>D</strong>escendre / <strong>E</strong>ntrer / <strong>R</strong>entrer</td><td>descendu / entré / rentré</td><td>bajar / entrar / regresar</td></tr>
-              <tr><td><strong>T</strong>omber / <strong>R</strong>etourner</td><td>tombé / retourné</td><td>caer / regresar</td></tr>
-              <tr><td><strong>A</strong>rriver / <strong>M</strong>ourir / <strong>P</strong>artir</td><td>arrivé / mort / parti</td><td>llegar / morir / irse</td></tr>
+              <tr>
+                <td><strong>D</strong>evenir / <strong>R</strong>evenir</td>
+                <td>devenu / revenu</td>
+                <td>llegar a ser / volver</td>
+              </tr>
+              <tr>
+                <td><strong>M</strong>onter / <strong>R</strong>ester / <strong>S</strong>ortir</td>
+                <td>monté / resté / sorti</td>
+                <td>subir / quedarse / salir</td>
+              </tr>
+              <tr>
+                <td><strong>V</strong>enir / <strong>A</strong>ller / <strong>N</strong>aître</td>
+                <td>venu / allé / né</td>
+                <td>venir / ir / nacer</td>
+              </tr>
+              <tr>
+                <td><strong>D</strong>escendre / <strong>E</strong>ntrer / <strong>R</strong>entrer</td>
+                <td>descendu / entré / rentré</td>
+                <td>bajar / entrar / regresar</td>
+              </tr>
+              <tr>
+                <td><strong>T</strong>omber / <strong>R</strong>etourner</td>
+                <td>tombé / retourné</td>
+                <td>caer / regresar</td>
+              </tr>
+              <tr>
+                <td><strong>A</strong>rriver / <strong>M</strong>ourir / <strong>P</strong>artir</td>
+                <td>arrivé / mort / parti</td>
+                <td>llegar / morir / irse</td>
+              </tr>
             </tbody>
           </table>
-          <p class="grammar-note">Con <strong>être</strong> (y verbos pronominales como <em>se lever</em>), el participio concuerda en género y número: <em>elle est allé<strong>e</strong></em>, <em>ils sont parti<strong>s</strong></em>.</p>
+          <p class="grammar-note">Con <strong>être</strong> (y verbos pronominales como <em>se lever</em>), el
+            participio concuerda en género y número: <em>elle est allé<strong>e</strong></em>, <em>ils sont
+              parti<strong>s</strong></em>.</p>
         </div>
 
         <div class="grammar-section">
           <h3>4. Artículos Partitivos</h3>
           <table class="grammar-table">
             <thead>
-              <tr><th>Artículo</th><th>Uso</th><th>Ejemplo</th></tr>
+              <tr>
+                <th>Artículo</th>
+                <th>Uso</th>
+                <th>Ejemplo</th>
+              </tr>
             </thead>
             <tbody>
-              <tr><td><strong>du</strong></td><td>Masculino singular</td><td><em>du pain, du café</em></td></tr>
-              <tr><td><strong>de la</strong></td><td>Femenino singular</td><td><em>de la viande, de la chance</em></td></tr>
-              <tr><td><strong>de l'</strong></td><td>Ante vocal o h muda</td><td><em>de l'eau, de l'argent</em></td></tr>
-              <tr><td><strong>des</strong></td><td>Plural</td><td><em>des fruits, des idées</em></td></tr>
+              <tr>
+                <td><strong>du</strong></td>
+                <td>Masculino singular</td>
+                <td><em>du pain, du café</em></td>
+              </tr>
+              <tr>
+                <td><strong>de la</strong></td>
+                <td>Femenino singular</td>
+                <td><em>de la viande, de la chance</em></td>
+              </tr>
+              <tr>
+                <td><strong>de l'</strong></td>
+                <td>Ante vocal o h muda</td>
+                <td><em>de l'eau, de l'argent</em></td>
+              </tr>
+              <tr>
+                <td><strong>des</strong></td>
+                <td>Plural</td>
+                <td><em>des fruits, des idées</em></td>
+              </tr>
             </tbody>
           </table>
-          <p class="grammar-note">En frases negativas cambian a <strong>de / d'</strong>: <em>Je ne bois pas <strong>de</strong> café</em>.</p>
+          <p class="grammar-note">En frases negativas cambian a <strong>de / d'</strong>: <em>Je ne bois pas
+              <strong>de</strong> café</em>.</p>
         </div>
 
         <div class="grammar-section">
           <h3>5. Negación</h3>
           <table class="grammar-table">
             <thead>
-              <tr><th>Estructura</th><th>Significado</th><th>Ejemplo</th></tr>
+              <tr>
+                <th>Estructura</th>
+                <th>Significado</th>
+                <th>Ejemplo</th>
+              </tr>
             </thead>
             <tbody>
-              <tr><td><strong>ne ... pas</strong></td><td>no</td><td><em>Je <strong>ne</strong> parle <strong>pas</strong></em></td></tr>
-              <tr><td><strong>ne ... jamais</strong></td><td>nunca</td><td><em>Il <strong>n'</strong>arrive <strong>jamais</strong> tard</em></td></tr>
-              <tr><td><strong>ne ... plus</strong></td><td>ya no</td><td><em>Nous <strong>n'</strong>avons <strong>plus</strong> de temps</em></td></tr>
-              <tr><td><strong>ne ... rien</strong></td><td>nada</td><td><em>Elle <strong>ne</strong> dit <strong>rien</strong></em></td></tr>
-              <tr><td><strong>ne ... personne</strong></td><td>nadie</td><td><em>Je <strong>ne</strong> connais <strong>personne</strong></em></td></tr>
+              <tr>
+                <td><strong>ne ... pas</strong></td>
+                <td>no</td>
+                <td><em>Je <strong>ne</strong> parle <strong>pas</strong></em></td>
+              </tr>
+              <tr>
+                <td><strong>ne ... jamais</strong></td>
+                <td>nunca</td>
+                <td><em>Il <strong>n'</strong>arrive <strong>jamais</strong> tard</em></td>
+              </tr>
+              <tr>
+                <td><strong>ne ... plus</strong></td>
+                <td>ya no</td>
+                <td><em>Nous <strong>n'</strong>avons <strong>plus</strong> de temps</em></td>
+              </tr>
+              <tr>
+                <td><strong>ne ... rien</strong></td>
+                <td>nada</td>
+                <td><em>Elle <strong>ne</strong> dit <strong>rien</strong></em></td>
+              </tr>
+              <tr>
+                <td><strong>ne ... personne</strong></td>
+                <td>nadie</td>
+                <td><em>Je <strong>ne</strong> connais <strong>personne</strong></em></td>
+              </tr>
             </tbody>
           </table>
           <p class="grammar-note">Ante vocal o h muda, <strong>ne</strong> se contrae en <strong>n'</strong>.</p>
